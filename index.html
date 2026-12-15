@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>She's in Devon</title>
+<meta name="claude:search" content="A website for a women's community in North Devon, built around friendship, wellness and new experiences. Visitors read what the community does, see upcoming plans, learn how to join and send a message. It looks like a vintage scrapbook in cream, cherry red and pink, with torn paper edges, pink tape, Polaroid photos and cut-out photos of women with cream outlines. Also called a community site, social club website or women's group homepage.">
+<link rel="preload" href="fonts/tan-ashford.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,300..700,0..100&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a friendly invitation from Sophie: girly, fun, nostalgic
+   IDEA: a vintage scrapbook page pinned together with pink tape
+   PICTURE: cream-outlined cut-out photos of women over torn pink paper, big TAN Ashford lettering
+   COLOUR and TYPE: cream ground, cherry ink, rose paper; TAN Ashford + Fraunces (Cooper stand-in) + script
+   LAYOUT: full-width bands joined by torn paper edges, content to 1180px, stacks on phones */
+@font-face{font-family:"TAN Ashford";src:url(fonts/tan-ashford.woff2) format("woff2");font-display:swap}
+:root{color-scheme:light;--cream:#FCF0E3;--paper:#FFF8EF;--cherry:#821D21;--deep:#660E17;--rose:#E88D8B;--dusty:#D6858B;--pop:#AD2124;--pink:#F4CBC5;
+--hl:"TAN Ashford","Yeseva One",Georgia,serif;--bd:"Cooper BT",Fraunces,Georgia,serif;--sc:"Brittany","Mrs Saint Delafield",cursive;
+--heart:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'%3E%3Cpath d='M12 22C5 16 0 12 0 6.5 0 2.9 2.8 0 6.3 0 8.7 0 10.8 1.4 12 3.4 13.2 1.4 15.3 0 17.7 0 21.2 0 24 2.9 24 6.5 24 12 19 16 12 22z'/%3E%3C/svg%3E")}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px;overflow-x:clip}
+body{margin:0;background:var(--cream);color:var(--deep);font:16px/1.7 var(--bd);font-variation-settings:"SOFT" 100;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.35;mix-blend-mode:multiply;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .25 0 0 0 0 .2 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+h1,h2,h3{font-family:var(--hl);font-weight:400;color:var(--cherry);margin:0;line-height:1.3;text-wrap:balance}
+h2{font-size:clamp(28px,2.9vw,36px);padding-top:.25em}
+h3{font-size:21px;padding-top:.2em;line-height:1.3}
+p{margin:0 0 14px}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:1080px;margin:0 auto}
+.band{padding:clamp(60px,7.5vw,104px) max(6vw,22px);position:relative}
+.pinkband{background:var(--pink)}.redband{background:var(--cherry);color:var(--cream)}.redband h2,.redband h3{color:var(--cream)}
+.script{font-family:var(--sc);font-weight:400;line-height:1;color:var(--cherry);font-size:42px}
+.lead{font-size:18px;max-width:42ch}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 22px;background:var(--cherry);color:var(--cream);text-decoration:none;font:500 15px var(--bd);letter-spacing:.02em;border:0;cursor:pointer;border-radius:99px;box-shadow:none;transition:transform .15s,box-shadow .15s}
+.btn:hover{background:var(--deep)}
+.btn:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+.btn.ghost{background:transparent;color:var(--cherry);box-shadow:inset 0 0 0 1.5px var(--cherry)}
+.btn.ghost:hover{background:var(--cherry);color:var(--cream)}
+.tape{position:absolute;z-index:3;width:130px;height:46px;background:url(img/tape1.png) center/100% 100% no-repeat;pointer-events:none;filter:drop-shadow(0 2px 2px #660e1726)}
+h-i{white-space:nowrap}h-i::after{content:"";display:inline-block;vertical-align:.8em;width:.31em;height:.285em;margin:0 .061em 0 -.371em;transform:rotate(-10deg);background:currentColor;-webkit-mask:var(--heart) center/contain no-repeat;mask:var(--heart) center/contain no-repeat}
+t-e{display:inline-block;transform:rotate(-12deg);transform-origin:50% 60%}w-d{white-space:nowrap}
+.rip{display:block;width:100%;height:46px;margin:-1px 0;position:relative;z-index:2}.rip svg{display:block;width:100%;height:100%}
+.sample{font-size:13px;opacity:.7;font-style:italic}
+.ph-box{position:relative;display:grid;place-content:center;justify-items:center;text-align:center;gap:2px;background:color-mix(in srgb,var(--paper) 70%,var(--pink));border:1.5px dashed #821d2155;color:var(--cherry);padding:18px}
+.ph-box svg{width:36px;height:36px;opacity:.5;margin-bottom:4px}.ph-box .script{font-size:34px;margin:0 0 4px;transform:rotate(-3deg)}.ph-box .note{font-size:13px;opacity:.7;margin:0}
+.ico{position:absolute;pointer-events:none;z-index:4;height:auto;filter:drop-shadow(0 4px 6px #660e1722)}
+.ink{position:absolute;right:14px;bottom:12px;width:44px;height:auto;opacity:.85;transform:rotate(-8deg);pointer-events:none}
+
+section,header,footer{isolation:isolate}
+@media(max-width:760px){.ico.hide-m{display:none}}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+/* button play */
+.btn{transition:background .25s,color .25s,rotate .4s cubic-bezier(.3,1.8,.5,1),translate .4s cubic-bezier(.3,1.8,.5,1),box-shadow .3s}
+.btn:hover{rotate:-3deg;translate:0 -2px;box-shadow:0 10px 18px -10px #660e1780}
+.btn:active{translate:0 1px;rotate:0deg;transition-duration:.1s}
+.hero .ctas .btn:first-child,.invite .cta .btn,#nav .wrap>.btn{animation:nudge 4.5s 2s ease-in-out infinite}
+.invite .cta .btn{animation-delay:3.2s}#nav .wrap>.btn{animation-delay:5s}
+.hero .ctas .btn:hover,.invite .cta .btn:hover,#nav .wrap>.btn:hover{animation:none}
+@keyframes nudge{0%,86%,100%{rotate:0deg}89%{rotate:-4deg}92%{rotate:3.5deg}95%{rotate:-2deg}98%{rotate:1deg}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+#nav{position:sticky;top:0;z-index:50;background:var(--cherry);transform:translateZ(0)}
+#nav::after{content:"";position:absolute;left:0;right:0;top:100%;height:9px;background:radial-gradient(circle at 9px -1px,var(--cherry) 8px,transparent 8.6px) 0 0/18px 9px repeat-x;pointer-events:none;filter:drop-shadow(0 2px 1px #660e1726)}
+#nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px max(5vw,18px)}
+#nav .mark{display:inline-block;transition:rotate .4s cubic-bezier(.3,1.8,.5,1)}
+#nav .mark:hover{rotate:-4deg}
+#nav .mark img{height:22px;width:auto;display:block}
+#nav ul{display:flex;gap:6px;list-style:none;margin:0;padding:0}
+#nav ul a{position:relative;display:flex;align-items:center;min-height:38px;padding:0 14px;border-radius:999px;text-decoration:none;font-size:15px;letter-spacing:.02em;color:var(--cream);transition:background .25s,color .25s,rotate .35s cubic-bezier(.3,1.8,.5,1)}
+#nav ul a::before{content:"♥";position:absolute;right:-2px;top:-4px;font-size:13px;rotate:14deg;color:var(--pink);scale:0;transition:scale .3s cubic-bezier(.3,1.8,.5,1)}
+#nav ul a:hover,#nav ul a.on{background:var(--rose);color:var(--deep);text-decoration:none}
+#nav ul li:nth-child(odd) a:hover,#nav ul li:nth-child(odd) a.on{rotate:-3deg}
+#nav ul li:nth-child(even) a:hover,#nav ul li:nth-child(even) a.on{rotate:2.5deg}
+#nav ul a:hover::before,#nav ul a.on::before{scale:1}
+#nav ul .m-only{display:none}
+#nav .wrap>.btn{background:var(--cream);color:var(--cherry);border-color:var(--cream)}
+#nav .btn{min-height:36px;padding:0 18px;font-size:15px;transition:rotate .35s cubic-bezier(.3,1.8,.5,1)}
+#nav .btn:hover{rotate:-3deg}
+#nav .btn .bt{display:inline-block;margin-left:6px;color:var(--pop);animation:beat 1.6s ease-in-out infinite}
+@keyframes beat{0%,60%,100%{scale:1}15%{scale:1.3}30%{scale:1}45%{scale:1.2}}
+.menu{display:none;align-items:center;gap:8px;background:none;border:0;border-radius:999px;color:var(--cream);min-height:44px;padding:0 12px;cursor:pointer;transition:background .3s,color .3s,rotate .35s cubic-bezier(.3,1.8,.5,1)}
+.menu span{font:500 15px/1 var(--bd);letter-spacing:.04em;min-width:2.6em;text-align:left}
+.menu:hover{rotate:-3deg}
+.burg{width:26px;height:20px;overflow:visible}
+.burg path{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;transition:opacity .25s,translate .35s cubic-bezier(.3,1.6,.5,1),scale .35s cubic-bezier(.3,1.6,.5,1)}
+.burg .hrt{fill:var(--rose);stroke:none;transform-origin:20.5px 10px;animation:beat 1.8s ease-in-out infinite}
+.burg .x{opacity:0;scale:.4;transform-origin:13px 10px}
+.menu:hover .l1{translate:2px 0}.menu:hover .l3{translate:-2px 0}
+#nav.open .menu{background:var(--cream);color:var(--cherry)}
+#nav.open .burg .l1,#nav.open .burg .l2,#nav.open .burg .l3,#nav.open .burg .hrt{opacity:0;scale:.6}
+#nav.open .burg .x{opacity:1;scale:1}
+@media(max-width:860px){
+ #nav ul{position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:flex-start;gap:2px;background:var(--pink);padding:14px max(7vw,24px) 26px;display:none}
+ #nav ul::after{content:"";position:absolute;left:0;right:0;top:100%;height:9px;background:radial-gradient(circle at 9px -1px,var(--pink) 8px,transparent 8.6px) 0 0/18px 9px repeat-x;filter:drop-shadow(0 3px 2px #660e171f)}
+ #nav.open ul{display:flex}
+ #nav.open::after{display:none}
+ #nav ul li{opacity:0;translate:-14px 0;animation:mIn .45s cubic-bezier(.2,.8,.2,1) forwards}
+ #nav ul li:nth-child(2){animation-delay:.05s}#nav ul li:nth-child(3){animation-delay:.1s}#nav ul li:nth-child(4){animation-delay:.15s}#nav ul li:nth-child(5){animation-delay:.2s}#nav ul li:nth-child(6){animation-delay:.25s}
+ @keyframes mIn{to{opacity:1;translate:0 0}}
+ #nav ul a{font-size:20px;font-family:var(--hl);padding:0;min-height:44px;border-radius:0;color:var(--cherry)}
+ #nav ul a:hover,#nav ul a.on{background:none;color:var(--cherry)}
+ #nav ul a::before{left:auto;right:-16px;top:50%;translate:0 -50%;font-size:12px}
+ #nav ul .m-only{display:block;margin-top:10px}
+ #nav ul .m-only a{font:500 15px var(--bd);background:var(--cherry);color:var(--cream);padding:0 22px;border-radius:999px;min-height:44px;rotate:-2deg}
+ #nav ul .m-only a::before{display:none}
+ #nav ul li.bowli{animation:none;opacity:1;translate:none;margin:0}
+ #nav .mbow{position:absolute;right:max(6vw,20px);top:18px;width:60px;max-width:none;rotate:16deg;pointer-events:none}
+ .menu{display:inline-flex}
+ #nav .wrap>.btn{display:none}
+}
+
+</style>
+<nav id="nav" aria-label="Main">
+<div class="wrap">
+<a class="mark" href="#top" aria-label="She's in Devon home"><img src="img/wordmark-cream.png" alt="She's in Devon"></a>
+<ul id="links">
+<li><a href="#about">About</a></li>
+<li><a href="#do">What we do</a></li>
+<li><a href="#whats-on">What's on</a></li>
+<li><a href="#join">Join us</a></li>
+<li><a href="#contact">Say hello</a></li>
+<li class="m-only"><a href="#join">Join the girlies ♥</a></li>
+<li class="m-only bowli" aria-hidden="true"><img class="mbow" src="img/ic/bow-red.webp" alt=""></li>
+</ul>
+<a class="btn" href="#join">Join the girlies<span class="bt" aria-hidden="true">♥</span></a>
+<button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="links"><svg class="burg" viewBox="0 0 26 20" aria-hidden="true"><path class="l1" d="M2 4 q3-2.2 6 0 t6 0 t6 0"/><path class="l2" d="M2 10 q3-2.2 6 0 t6 0"/><path class="l3" d="M2 16 q3-2.2 6 0 t6 0 t6 0 "/><path class="hrt" d="M20.5 12.6c-1.6-1.3-3-2.4-3-3.8 0-1 .8-1.7 1.7-1.7.6 0 1 .3 1.3.7.3-.4.7-.7 1.3-.7.9 0 1.7.7 1.7 1.7 0 1.4-1.4 2.5-3 3.8z"/><path class="x" d="M7 4 L19 16 M19 4 L7 16"/></svg><span>menu</span></button>
+</div>
+</nav>
+
+<style>
+.hero{padding-top:clamp(30px,5vw,64px);padding-bottom:0;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.hero .copy{padding-bottom:clamp(30px,5vw,70px);position:relative;z-index:2}
+.hero h1{font-size:clamp(38px,4.4vw,56px);line-height:1.28}
+.hero h1 .l2{color:var(--rose);display:block}
+.hero .script{font-size:44px;color:var(--cherry);margin:4px 0 18px;transform:rotate(-4deg);transform-origin:left;display:inline-block}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:26px}
+.stage{position:relative;align-self:end;min-height:clamp(380px,42vw,520px);margin-bottom:clamp(-4px,0vw,0px)}
+.stage .paper{position:absolute;inset:14% 6% 0 10%;background:var(--pink);clip-path:polygon(2% 4%,12% 1%,24% 3.5%,37% 0,51% 3%,64% .5%,78% 3.5%,90% 1%,98% 4%,100% 22%,98.5% 46%,100% 70%,99% 100%,1% 100%,0 74%,1.5% 50%,0 26%)}
+.ph-hold{position:absolute;inset:14% 6% 0 10%;display:grid;place-content:center;justify-items:center;text-align:center;color:var(--cherry);z-index:2;padding:20px}
+.ph-hold svg{width:44px;height:44px;opacity:.55;margin-bottom:6px}
+.ph-hold .script{font-size:42px;margin:0 0 6px;transform:rotate(-3deg)}
+.ph-hold .note{font-size:13px;letter-spacing:.06em;opacity:.7;margin:0}
+.stage .paper::after{content:"";position:absolute;inset:14px;border:1px dashed #821d2140}
+.stage .ph{position:absolute;bottom:0;left:50%;transform:translateX(-58%);height:82%;width:auto;max-width:none;z-index:2;filter:drop-shadow(0 18px 22px #660e1724)}
+.stage .ph2{position:absolute;top:6%;right:0;width:27%;z-index:3;transform:rotate(7deg);background:var(--paper);padding:10px 10px 38px;box-shadow:0 14px 26px -16px #660e1780}
+.stage .ph2 img{aspect-ratio:1;object-fit:cover}
+.stage .ph2 span{position:absolute;bottom:6px;left:0;right:0;text-align:center;font-family:var(--sc);font-size:26px;color:var(--cherry)}
+.stage .ph2 .tape{top:-20px;left:50%;transform:translateX(-50%) rotate(-5deg);width:110px;height:40px}
+.doodle{position:absolute;pointer-events:none;z-index:3}
+@media(max-width:760px){
+ .hero .wrap{grid-template-columns:1fr}
+ .hero .copy{padding-bottom:10px}
+ .stage{min-height:400px;margin:6px -4px 0}
+ .stage .ph2{width:34%;top:2%;right:3%}
+ .stage .ph{height:80%;transform:translateX(-54%)}
+ .stage .paper{inset:12% 2% 0 2%}
+ .ph-hold{inset:12% 2% 0 2%}
+}
+</style>
+<header class="band hero" id="top">
+<div class="wrap">
+<div class="copy">
+<p class="script">hello, gorgeous</p>
+<h1>Your new Devon <span class="l2">girl gang</span></h1>
+<p class="lead" style="margin-top:20px">A community for women in North Devon who want new friends, feel-good wellness and a social calendar that's actually fun.</p>
+<div class="ctas">
+<a class="btn" href="#join">Join the girlies</a>
+<a class="btn ghost" href="#whats-on">See what's on</a>
+</div>
+</div>
+<div class="stage" role="img" aria-label="Photo placeholder">
+<div class="paper"></div>
+<img class="ico" src="img/ic/bow-red.webp" alt="" aria-hidden="true" style="width:clamp(70px,8vw,104px);left:50%;top:6%;transform:translateX(-30%) rotate(-6deg)"><img class="ico" src="img/ic/star-red.webp" alt="" aria-hidden="true" style="width:clamp(54px,6vw,76px);left:4%;bottom:6%;transform:rotate(-14deg)"><div class="ph-hold"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="10" width="36" height="28" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17" cy="20" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 35l11-10 8 7 5-4 8 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><p class="script">photo coming soon</p><p class="note">Hero image, about 4:5, portrait</p></div>
+</div>
+</div>
+</header>
+
+<style>
+.ticker{background:var(--cherry);color:var(--cream);overflow:hidden;padding:8px 0;position:relative;z-index:3}
+.ticker div{display:flex;gap:36px;width:max-content;animation:tick 60s linear infinite;font-family:var(--bd);font-size:13px;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+.ticker span::after{content:"♥";margin-left:36px;color:var(--rose);letter-spacing:0}
+.ticker:hover div{animation-play-state:paused}
+@keyframes tick{to{transform:translateX(-50%)}}
+</style>
+<div class="ticker" aria-hidden="true"><div id="tick"></div></div>
+
+<style>
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,90px);align-items:center}
+.letter{background:var(--paper);padding:clamp(30px,4vw,48px);position:relative;rotate:-1.2deg;box-shadow:0 20px 40px -26px #660e1790}
+.letter::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(transparent 0 33px,#e88d8b33 33px 34px);pointer-events:none}
+.letter .tape{top:-22px;left:40px;transform:rotate(-6deg)}
+.letter p{position:relative;font-size:16px;line-height:2.1}
+.letter .sig{font-family:var(--sc);font-size:50px;color:var(--cherry);text-align:right;margin:0;line-height:1}
+.route{display:flex;align-items:center;gap:12px;margin-top:22px;font-family:var(--hl);color:var(--cherry);font-size:18px;max-width:420px}
+.route svg{flex:1;height:30px;min-width:60px}
+@media(max-width:760px){.about .wrap{grid-template-columns:1fr;row-gap:0}.letter{margin-top:36px}}
+.lbow{width:92px;right:-34px;top:-34px;transform:rotate(18deg)}
+@media(max-width:760px){.lbow{width:64px;top:-26px;right:-12px}}
+</style>
+<section class="band about" id="about">
+<div class="wrap">
+<div>
+<p class="script" style="color:var(--rose);transform:rotate(-3deg);display:inline-block">a little love letter</p>
+<h2>About She's in Devon</h2>
+<p class="lead" style="margin-top:18px">She's in Devon is for women who want to make real friends, look after themselves and try new things, with the sea never far away.</p>
+<p>Come on your own or bring a friend. Whether you've just moved here, moved back, or simply fancy some new faces, there's always a seat saved for you.</p>
+<div class="route" aria-label="From London to Devon"><span>London</span><svg viewBox="0 0 200 30" preserveAspectRatio="none" aria-hidden="true"><path d="M2 20C40 2 70 28 110 12s60-8 86 4" fill="none" stroke="#821D21" stroke-width="2.5" stroke-dasharray="2 8" stroke-linecap="round"/></svg><span>Devon ♥</span></div>
+</div>
+<div class="letter"><img class="ico lbow" src="img/ic/bow-ribbon.webp" alt="" aria-hidden="true">
+<p>After creating women's communities in London, I wanted to bring that same sense of connection home to Devon. A place to laugh, move, make things and make memories, with people who become proper friends.</p>
+<p class="sig">Sophie x</p>
+</div>
+</div>
+</section>
+
+<style>
+.do .head{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:12px 60px;align-items:end;margin-bottom:30px}
+.do .head p{margin:0 0 10px;max-width:44ch}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(22px,3vw,40px)}
+.card{position:relative;text-align:center;display:flex;flex-direction:column}
+.card .cut{position:relative;z-index:2}
+.card .cut .ph-box{aspect-ratio:4/3;border-bottom:0}
+.card .cut img{max-height:230px;width:auto;filter:drop-shadow(0 12px 16px #660e1728)}
+.card .body{flex:1;background:var(--cream);padding:24px 26px 28px;position:relative;}
+.card h3{font-size:21px}
+.card p{font-size:15px;margin:8px auto 0;max-width:30ch}
+@media(max-width:860px){.do .head{grid-template-columns:1fr}.cards{grid-template-columns:1fr;max-width:440px;margin:0 auto;gap:48px}}
+</style>
+<section class="band pinkband do" id="do">
+<div class="wrap">
+<div class="head"><div><p class="script" style="color:var(--cherry);transform:rotate(-3deg);display:inline-block">a little taste</p><h2>What we get up to</h2></div><p>Cute plans, good company and plenty of sea air. Here's a taste of what's on the cards.</p></div>
+<div class="cards">
+<article class="card"><div class="cut"><div class="ph-box"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="10" width="36" height="28" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17" cy="20" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 35l11-10 8 7 5-4 8 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><p class="script">photo coming soon</p><p class="note">Cut-out photo, 4:3</p></div><img class="ico" src="img/ic/scallop.webp" alt="" aria-hidden="true" style="width:52px;right:-14px;top:-16px;transform:rotate(14deg)"></div><div class="body"><h3>In our wellness era</h3><p>Pilates, beach walks, slow mornings and movement that feels like fun, not a chore.</p></div></article>
+<article class="card"><div class="cut"><div class="ph-box"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="10" width="36" height="28" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17" cy="20" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 35l11-10 8 7 5-4 8 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><p class="script">photo coming soon</p><p class="note">Cut-out photo, 4:3</p></div><img class="ico" src="img/ic/starfish.webp" alt="" aria-hidden="true" style="width:52px;right:-14px;top:-16px;transform:rotate(-12deg)"></div><div class="body"><h3>Your social calendar, but cuter</h3><p>Brunches, pottery, flower markets and evenings out. Just turn up and say hi.</p></div></article>
+<article class="card"><div class="cut"><div class="ph-box"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="10" width="36" height="28" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17" cy="20" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 35l11-10 8 7 5-4 8 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><p class="script">photo coming soon</p><p class="note">Cut-out photo, 4:3</p></div><img class="ico" src="img/ic/nautilus.webp" alt="" aria-hidden="true" style="width:52px;right:-14px;top:-16px;transform:rotate(10deg)"></div><div class="body"><h3>New experiences</h3><p>All the things you've been meaning to try, with friends you haven't met yet.</p></div></article>
+</div>
+</div>
+</section>
+
+<style>
+.events .head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:end;margin-bottom:26px}
+.events .head>p{padding-bottom:10px}
+.ev{display:grid;grid-template-columns:60px minmax(0,1fr) auto;gap:22px;align-items:center;padding:22px 0;border-top:1.5px dashed #821d2155}
+.ev:last-of-type{border-bottom:1.5px dashed #821d2155}
+.date{background:var(--paper);text-align:center;padding:15px 4px 9px;position:relative;transform:rotate(var(--r,-2deg));box-shadow:0 10px 18px -14px #660e1790}
+.date b{display:block;font-family:var(--hl);font-size:20px;line-height:1.1;color:var(--cherry);font-weight:400}
+.date span{font-size:13px;text-transform:none;letter-spacing:.02em}
+.ev h3{font-size:18px}
+.ev p{margin:4px 0 0;font-size:15px}
+.meta{display:flex;flex-wrap:wrap;gap:4px 0;font-size:15px;letter-spacing:.02em;margin-top:8px;color:var(--cherry)}
+.meta span{white-space:nowrap}.meta span+span::before{content:"·";margin:0 10px;color:var(--rose)}
+.ev .btn{min-height:38px;font-size:15px;padding:0 18px}
+@media(max-width:700px){.meta{gap:2px 14px}.meta span+span::before{content:none}.ev h3{font-size:17px}summary{font-size:17px}.steps b{font-size:18px}.ev{grid-template-columns:54px minmax(0,1fr);gap:14px}.date b{font-size:19px}.ev .btn{grid-column:1/-1;justify-self:start}}
+</style>
+<section class="band events" id="whats-on">
+<div class="wrap">
+<div class="head"><div><p class="script" style="color:var(--rose);transform:rotate(-3deg);display:inline-block">who's coming?</p><h2>What's on</h2></div><p style="max-width:40ch;margin:0">Spaces are small so everyone gets to chat. Book early to save your spot.</p></div>
+<div id="evlist"></div>
+<p class="sample" style="margin-top:14px">Sample plans for now. Real dates, venues and prices to come.</p>
+</div>
+</section>
+
+<style>
+.gallery{overflow:hidden;padding:clamp(44px,6vw,76px) 0 clamp(52px,7vw,88px);text-align:center}
+.gallery .cap{font-family:var(--sc);font-size:42px;color:var(--cherry);margin:0 0 26px;transform:rotate(-2deg)}
+.gallery .row{display:flex;gap:clamp(18px,3vw,36px);justify-content:center;align-items:center;padding:0 18px;flex-wrap:wrap}
+.pola{background:var(--paper);padding:10px 10px 46px;width:min(170px,40vw);position:relative;box-shadow:0 18px 30px -20px #660e1790;rotate:var(--r)}
+.pola img{aspect-ratio:1;object-fit:cover;width:100%}
+.pola span{position:absolute;bottom:8px;left:0;right:0;text-align:center;font-family:var(--sc);font-size:29px;color:var(--cherry)}
+.pola .tape{top:-20px;left:50%;transform:translateX(-50%) rotate(var(--t,4deg));width:84px;height:30px}
+</style>
+<section class="pinkband gallery" aria-label="Moments">
+<p class="cap">snapshots from the good stuff</p>
+<div class="row" id="polas"></div>
+</section>
+
+<style>
+.join .top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:12px 60px;align-items:end;margin-bottom:40px}
+.join .top p.lead{margin:0 0 18px;opacity:.95}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;counter-reset:s;position:relative}
+.steps li{counter-increment:s;background:var(--cream);color:var(--deep);padding:28px 26px 26px;position:relative}
+.steps li::before{content:counter(s);display:block;font-family:var(--hl);font-size:36px;line-height:1.1;color:var(--rose);margin-bottom:10px}
+.steps li:not(:last-child)::after{content:"";position:absolute;top:50%;right:-28px;width:28px;border-top:2px dotted #fcf0e399}
+.steps b{display:block;font-family:var(--hl);font-weight:400;font-size:21px;color:var(--cherry);line-height:1.3;margin-bottom:6px}
+.steps span{font-size:15px}
+.invite{max-width:640px;margin:0 auto;text-align:center}
+.invite .script{color:var(--rose);rotate:-3deg;display:inline-block;margin:0 0 4px}
+.invite .lead{margin:16px auto 0;max-width:46ch;opacity:.95}
+.flow{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 14px;margin:26px 0 0;font-family:var(--sc);font-size:34px;line-height:1.1;color:var(--cream)}
+.flow span:nth-child(1){rotate:-4deg}.flow span:nth-child(3){rotate:2deg}.flow span:nth-child(5){rotate:-2deg}
+.flow i{font-style:normal;font-size:14px;color:var(--rose)}
+.invite .cta{justify-content:center;flex-direction:column;gap:12px;margin-top:30px}
+.invite .cta small{font-size:15px;opacity:.85}
+.join .cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:30px}
+.join .cta small{font-size:15px;opacity:.85}
+.faq{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:20px 60px;margin-top:clamp(56px,7vw,84px);padding-top:clamp(40px,5vw,56px);border-top:1px solid #fcf0e333}
+details{border-bottom:1px solid #fcf0e340;padding:4px 0}
+details:first-of-type{border-top:1px solid #fcf0e340}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:56px;font-family:var(--hl);font-size:18px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:var(--bd);font-size:22px;color:var(--rose);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:0 0 18px;opacity:.92;max-width:52ch}
+.join .btn{background:var(--cream);color:var(--cherry)}
+.join .btn:hover{background:var(--pink)}
+@media(max-width:860px){.join .top,.faq{grid-template-columns:1fr}.steps{grid-template-columns:1fr;gap:16px}.steps li:not(:last-child)::after{top:auto;bottom:-16px;right:auto;left:40px;width:0;height:16px;border-top:0;border-left:2px dotted #fcf0e399}}
+</style>
+<section class="band redband join" id="join">
+<div class="wrap">
+<div class="invite">
+<p class="script">for the Devon girlies</p>
+<h2>Come as you are</h2>
+<p class="lead">No sign-up forms and no pressure. Hop into the WhatsApp, say hi, and come along to whatever takes your fancy.</p>
+<p class="flow" aria-hidden="true"><span>hop in</span><i>♥</i><span>say hi</span><i>♥</i><span>come along</span></p>
+<div class="cta"><a class="btn" href="#contact">Get the WhatsApp link ♥</a><small>On your own or with a friend, either is lovely.</small></div>
+</div>
+<div class="faq">
+<div><p class="script" style="color:var(--rose);transform:rotate(-3deg);display:inline-block">good to know</p><h2>Questions you might have</h2></div>
+<div>
+<details open><summary>Can I come on my own?</summary><p>Yes, and most people do the first time. Sophie will introduce you, so you won't be stood in a corner.</p></details>
+<details><summary>Who is it for?</summary><p>Women across North Devon who fancy new friends and new experiences. Whether you're local or brand new to the area, you're welcome.</p></details>
+<details><summary>Does it cost anything?</summary><p>Joining the group is free. Some events have a small cost to cover the venue or class, and we'll always tell you upfront.</p></details>
+<details><summary>Where do events happen?</summary><p>Around North Devon: beaches, cafés, studios and local spots we love. Each plan shows exactly where.</p></details>
+<p class="sample" style="margin-top:14px">Some of these answers are placeholders until the details are confirmed.</p>
+</div>
+</div>
+</div>
+</section>
+
+<style>
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(32px,6vw,80px);align-items:start}
+form{background:var(--paper);padding:clamp(26px,4vw,42px);position:relative;box-shadow:0 20px 40px -28px #660e1790;rotate:.6deg}
+form .tape{top:-22px;right:40px;transform:rotate(6deg);background-image:url(img/tape2.png)}
+label{display:block;font-weight:500;font-size:15px;margin:0 0 6px;color:var(--cherry)}
+input,textarea{width:100%;font:16px var(--bd);color:var(--deep);background:var(--cream);border:0;border-bottom:2px solid var(--dusty);padding:12px 12px;margin-bottom:18px;border-radius:0}
+input:focus,textarea:focus{outline:none;border-bottom-color:var(--cherry);background:#fff}
+textarea{min-height:130px;resize:vertical}
+.thanks{display:none;text-align:center;padding:30px 0}
+.thanks .script{font-size:48px}
+form.sent .fields{display:none}form.sent .thanks{display:block}
+.socials{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.contact .cutwrap{margin-top:34px;max-width:300px}.contact .cutwrap .ph-box{aspect-ratio:4/5}
+@media(max-width:760px){.contact .wrap{grid-template-columns:1fr}}
+</style>
+<section class="band contact" id="contact">
+<div class="wrap">
+<div>
+<p class="script" style="color:var(--rose);transform:rotate(-3deg);display:inline-block">drop us a line</p>
+<h2>Say hello</h2>
+<p class="lead" style="margin-top:16px">Questions, venue ideas or fancy teaming up? Send a message and Sophie will get back to you.</p>
+<p>Email <a href="mailto:shesindevon@gmail.com">shesindevon@gmail.com</a></p>
+<div class="socials"><a class="btn ghost" href="https://www.instagram.com/" rel="noopener">Instagram</a><a class="btn ghost" href="#join">WhatsApp group</a></div>
+<div class="cutwrap" style="position:relative"><div class="ph-box"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="10" width="36" height="28" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17" cy="20" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 35l11-10 8 7 5-4 8 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><p class="script">photo coming soon</p><p class="note">Cut-out photo, 4:5</p></div><img class="ico" src="img/ic/scallop2.webp" alt="" aria-hidden="true" style="width:54px;left:-18px;bottom:-16px;transform:rotate(-14deg)"></div>
+</div>
+<form id="form" novalidate><img class="ico" src="img/ic/bow-puff.webp" alt="" aria-hidden="true" style="width:104px;right:26px;top:-44px;transform:rotate(8deg)">
+<div class="fields">
+<label for="n">Your name</label><input id="n" name="name" autocomplete="name" required>
+<label for="e">Email</label><input id="e" name="email" type="email" autocomplete="email" required>
+<label for="m">Message</label><textarea id="m" name="message" required></textarea>
+<button class="btn" type="submit">Send with love ♥</button>
+<p class="sample" style="margin-top:12px">This form isn't connected yet, so messages won't be sent.</p>
+</div>
+<div class="thanks" role="status"><p class="script">thank you x</p><p>This is just a preview, so nothing has been sent yet.</p></div>
+</form>
+</div>
+</section>
+
+<style>
+footer{background:var(--deep);color:var(--cream);text-align:center;padding:64px 18px 44px}
+footer>img{width:min(170px,50%);margin:0 auto 10px}
+footer .shells{display:flex;justify-content:center;align-items:flex-end;gap:22px;margin:0 0 26px}footer .shells img{height:38px;width:auto}footer .shells img:nth-child(odd){transform:rotate(-12deg)}footer .shells img:nth-child(even){transform:rotate(10deg)}
+footer .script{color:var(--rose);font-size:42px;margin:6px 0 20px}
+footer nav{position:static;background:none;border:0;backdrop-filter:none}
+footer ul{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 20px;list-style:none;padding:0;margin:0 0 22px}
+footer ul a{color:var(--cream);font-size:15px;text-decoration:none;display:inline-flex;min-height:44px;align-items:center}
+footer small{opacity:.7;font-size:13px}
+footer .credit{display:block;margin-top:6px}footer .credit a{color:inherit;text-underline-offset:3px}footer .credit a:hover{color:var(--rose)}
+</style>
+<footer>
+<img src="img/logo-cream.png" alt="She's in Devon">
+<p class="script">made with love in North Devon</p>
+<ul><li><a href="#about">About</a></li><li><a href="#whats-on">What's on</a></li><li><a href="#join">Join us</a></li><li><a href="#contact">Say hello</a></li><li><a href="https://www.instagram.com/" rel="noopener">Instagram</a></li></ul>
+<small>© 2026 She's in Devon</small>
+<small class="credit">Created by <a href="https://goneroguewebdesign.co.uk" target="_blank" rel="noopener">Gone Rogue</a></small>
+</footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// ticker
+const tl=["New friends","Cute plans","Sea air","Wellness era","Making memories","North Devon"];
+document.getElementById('tick').innerHTML=[...tl,...tl,...tl,...tl].map(t=>`<span>${t}</span>`).join('');
+// events (sample)
+const ev=[["17","Jan","Sunrise beach walk & coffee","Saturday · 8.30am","Saunton Sands","Free","A gentle walk along the sand, then warm drinks and a natter.","-2deg"],
+["24","Jan","Pottery painting night","Friday · 7pm","Barnstaple","£22","Paint a mug, sip something nice and leave with a new friend or two.","2deg"],
+["31","Jan","Pilates by the sea","Saturday · 10am","Croyde","£12","A beginner-friendly class, then brunch for anyone who fancies it.","-1deg"],
+["7","Feb","Galentine's supper club","Saturday · 7.30pm","Braunton","£35","Three courses, pink fizz and the best kind of company.","1.5deg"]];
+document.getElementById('evlist').innerHTML=ev.map(([d,m,t,when,where,price,desc,r])=>`<article class="ev"><div class="date" style="--r:${r}"><b>${d}</b><span>${m}</span></div><div><h3>${esc(t)}</h3><p>${esc(desc)}</p><div class="meta"><span>${when}</span><span>${where}</span><span>${price}</span></div></div><a class="btn" href="#join">I'm in ♥</a></article>`).join('');
+// polaroids
+const po=[["ph-picnic","picnic days","-5deg","tape1","-4deg"],["ph-lunch","long lunches","3deg","tape3","5deg"],["ph-sparkle","nights out","-2deg","tape5","-6deg"],["ph-workout","post-class glow","4deg","tape2","3deg"],["ph-coffeecake","coffee dates","-3deg","tape1","6deg"]];
+document.getElementById('polas').innerHTML=po.map(([i,c,r,t,tr])=>`<figure class="pola" style="--r:${r};--t:${tr};margin:0"><span class="tape" style="background-image:url(img/${t}.png)"></span><img src="img/${i}.webp" alt="${c}"><span>${c}</span></figure>`).join('');
+// heart i, tilted e
+const heartI=root=>{const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);const ns=[];while(w.nextNode())if(/[ie]/.test(w.currentNode.nodeValue))ns.push(w.currentNode);
+for(const n of ns){const f=document.createDocumentFragment();n.nodeValue.split(/(\s+)/).forEach(wd=>{if(!/[ie]/.test(wd)){if(wd)f.append(wd);return}const d=document.createElement('w-d');wd.split(/([ie])/).forEach(p=>{if(p==='i'){const s=document.createElement('h-i');s.textContent='ı';d.append(s)}else if(p==='e'){const s=document.createElement('t-e');s.textContent='e';d.append(s)}else if(p)d.append(p)});f.append(d)});n.replaceWith(f)}};
+document.querySelectorAll('h1,h2,.ev h3,.card h3').forEach(el=>{el.setAttribute('aria-label',el.textContent);heartI(el)});
+// paper rips between colour changes
+const rip=(top,bot,seed)=>{let r=seed;const rnd=()=>{r=(r*16807)%2147483647;return r/2147483647};const W=1200,H=46;let x=0,y=18+rnd()*8,pts=[],core=[];
+while(x<=W){y+=(rnd()-.5)*5;y=Math.max(10,Math.min(30,y));pts.push([x,y]);core.push([x,y+3+rnd()*5]);x+=3+rnd()*7}
+const j=a=>a.map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' L');const id='f'+seed;
+return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><defs><filter id="${id}" x="0" y="-20%" width="100%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".9 .25" numOctaves="2" seed="${seed%97}"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter><filter id="${id}s"><feGaussianBlur stdDeviation="2.2"/></filter></defs><rect width="${W}" height="${H}" fill="${bot}"/><rect width="${W}" height="10" fill="${top}"/><path d="M-10,-10 L-10,${core[0][1]} L${j(core)} L${W+10},${core[core.length-1][1]} L${W+10},-10Z" fill="#3a0a0e" opacity=".22" transform="translate(0,3)" filter="url(#${id}s)"/><path d="M-10,-10 L-10,${core[0][1]} L${j(core)} L${W+10},${core[core.length-1][1]} L${W+10},-10Z" fill="#FFFBF5" filter="url(#${id})"/><path d="M-10,-10 L-10,${pts[0][1]} L${j(pts)} L${W+10},${pts[pts.length-1][1]} L${W+10},-10Z" fill="${top}" filter="url(#${id})"/></svg>`};
+const col=el=>{const c=getComputedStyle(el).backgroundColor;return c==='rgba(0, 0, 0, 0)'||c==='transparent'?getComputedStyle(document.body).backgroundColor:c};
+const blocks=[...document.body.children].filter(e=>/^(HEADER|SECTION|FOOTER)$/.test(e.tagName)||e.classList.contains('ticker'));
+blocks.slice(0,-1).forEach((el,i)=>{const nx=blocks[i+1];if(el.classList.contains('ticker')||nx.classList.contains('ticker'))return;const t=col(el),b=col(nx);if(t===b)return;const d=document.createElement('div');d.className='rip';d.innerHTML=rip(t,b,4111+i*977);el.after(d)});
+// gentle reveal
+const rv=[...document.querySelectorAll('.card,.ev,.pola,.letter,form,.steps li,details,.head,.cutwrap')];
+if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ rv.forEach(e=>e.classList.add('rv'));
+ const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{rootMargin:'0px 0px -8% 0px'});
+ rv.forEach((e,i)=>{e.style.transitionDelay=(i%4)*70+'ms';io.observe(e)});
+}
+// current section in menu
+const navLinks=[...document.querySelectorAll('#links a')];
+const so=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)navLinks.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('section[id]').forEach(sct=>so.observe(sct));
+// menu
+const nav=document.getElementById('nav'),mb=document.getElementById('menu');
+mb.addEventListener('click',()=>{const o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',o);mb.querySelector('span').textContent=o?'close':'menu'});
+document.querySelectorAll('#links a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');mb.setAttribute('aria-expanded','false');mb.querySelector('span').textContent='menu'}));
+// form
+const form=document.getElementById('form');
+form.addEventListener('submit',e=>{e.preventDefault();if(!form.checkValidity()){form.reportValidity();return}form.classList.add('sent')});
+}
+</script>
+</body>
+</html>
