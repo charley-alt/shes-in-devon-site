@@ -350,7 +350,8 @@ textarea{min-height:130px;resize:vertical}
 .thanks .script{font-size:48px}
 form.sent .fields{display:none}form.sent .thanks{display:block}
 .socials{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
-.contact .cutwrap{margin-top:34px;max-width:320px}.contact .cutwrap .ph-box{aspect-ratio:4/5}
+.contact .cutwrap{margin-top:34px;max-width:320px}
+.contact .wrap{align-items:center}.contact .cutwrap.side{margin:0 auto;max-width:380px;width:100%}.contact .cutwrap .ph-box{aspect-ratio:4/5}
 .contact .cutwrap .hug{display:block;width:100%;height:auto;rotate:-2deg;filter:drop-shadow(0 16px 20px #660e1730)}
 @media(max-width:760px){.contact .wrap{grid-template-columns:1fr}}
 </style>
@@ -359,21 +360,11 @@ form.sent .fields{display:none}form.sent .thanks{display:block}
 <div>
 <p class="script" style="color:var(--rose);transform:rotate(-3deg);display:inline-block">drop us a line</p>
 <h2>Say hello</h2>
-<p class="lead" style="margin-top:16px">Questions, venue ideas or fancy teaming up? Send a message and Sophie will get back to you.</p>
+<p class="lead" style="margin-top:16px">Questions, venue ideas or fancy teaming up? Drop Sophie an email or a message on Instagram and she'll get back to you.</p>
 <p>Email <a href="mailto:shesindevon@gmail.com">shesindevon@gmail.com</a></p>
 <div class="socials"><a class="btn ghost" href="https://www.instagram.com/shesindevon/" target="_blank" rel="noopener">Instagram</a><a class="btn ghost" href="https://chat.whatsapp.com/KubI3UWiydWBKq3fBs5d80" target="_blank" rel="noopener">WhatsApp group</a></div>
-<div class="cutwrap" style="position:relative"><img class="hug" src="img/contact-hug.webp" alt="Two friends hugging happily on a city street" loading="lazy" width="640" height="831"><img class="ico" src="img/ic/scallop2.webp" alt="" aria-hidden="true" style="width:54px;left:-18px;bottom:-16px;transform:rotate(-14deg)"></div>
 </div>
-<form id="form" novalidate><img class="ico" src="img/ic/bow-puff.webp" alt="" aria-hidden="true" style="width:104px;right:26px;top:-44px;transform:rotate(8deg)">
-<div class="fields">
-<label for="n">Your name</label><input id="n" name="name" autocomplete="name" required>
-<label for="e">Email</label><input id="e" name="email" type="email" autocomplete="email" required>
-<label for="m">Message</label><textarea id="m" name="message" required></textarea>
-<button class="btn" type="submit">Send with love ♥</button>
-<p class="sample" style="margin-top:12px">This form isn't connected yet, so messages won't be sent.</p>
-</div>
-<div class="thanks" role="status"><p class="script">thank you x</p><p>This is just a preview, so nothing has been sent yet.</p></div>
-</form>
+<div class="cutwrap side" style="position:relative"><img class="hug" src="img/contact-hug.webp" alt="Two friends hugging happily on a city street" loading="lazy" width="640" height="831"><img class="ico" src="img/ic/scallop2.webp" alt="" aria-hidden="true" style="width:54px;left:-18px;bottom:-16px;transform:rotate(-14deg)"></div>
 </div>
 </section>
 
@@ -438,8 +429,6 @@ const nav=document.getElementById('nav'),mb=document.getElementById('menu');
 mb.addEventListener('click',()=>{const o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',o);mb.querySelector('span').textContent=o?'close':'menu'});
 document.querySelectorAll('#links a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');mb.setAttribute('aria-expanded','false');mb.querySelector('span').textContent='menu'}));
 // form
-const form=document.getElementById('form');
-form.addEventListener('submit',e=>{e.preventDefault();if(!form.checkValidity()){form.reportValidity();return}form.classList.add('sent')});
 }
 </script>
 </body>
