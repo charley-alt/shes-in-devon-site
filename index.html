@@ -259,13 +259,15 @@ section,header,footer{isolation:isolate}
 .meta{display:flex;flex-wrap:wrap;gap:4px 0;font-size:15px;letter-spacing:.02em;margin-top:8px;color:var(--cherry)}
 .meta span{white-space:nowrap}.meta span+span::before{content:"·";margin:0 10px;color:var(--rose)}
 .ev .btn{min-height:38px;font-size:15px;padding:0 18px}
+.evmore{margin-top:18px;font-size:15px}.evmore a{color:var(--cherry);font-weight:500;text-underline-offset:3px}
+@media(max-width:700px){.meta span{white-space:normal}}
 @media(max-width:700px){.meta{gap:2px 14px}.meta span+span::before{content:none}.ev h3{font-size:17px}summary{font-size:17px}.steps b{font-size:18px}.ev{grid-template-columns:54px minmax(0,1fr);gap:14px}.date b{font-size:19px}.ev .btn{grid-column:1/-1;justify-self:start}}
 </style>
 <section class="band events" id="whats-on">
 <div class="wrap">
 <div class="head"><div><p class="script" style="color:var(--rose);transform:rotate(-3deg);display:inline-block">who's coming?</p><h2>What's on</h2></div><p style="max-width:40ch;margin:0">Spaces are small so everyone gets to chat. Book early to save your spot.</p></div>
 <div id="evlist"></div>
-<p class="sample" style="margin-top:14px">Sample plans for now. Real dates, venues and prices to come.</p>
+<p class="evmore">Tickets are booked through the CLIQ app. <a href="https://shes-in-devon.thecliq.app/" target="_blank" rel="noopener">See all events ♥</a></p>
 </div>
 </section>
 
@@ -400,12 +402,11 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 // ticker
 const tl=["New friends","Cute plans","Sea air","Wellness era","Making memories","North Devon"];
 document.getElementById('tick').innerHTML=[...tl,...tl,...tl,...tl].map(t=>`<span>${t}</span>`).join('');
-// events (sample)
-const ev=[["17","Jan","Sunrise beach walk & coffee","Saturday · 8.30am","Saunton Sands","Free","A gentle walk along the sand, then warm drinks and a natter.","-2deg"],
-["24","Jan","Pottery painting night","Friday · 7pm","Barnstaple","£22","Paint a mug, sip something nice and leave with a new friend or two.","2deg"],
-["31","Jan","Pilates by the sea","Saturday · 10am","Croyde","£12","A beginner-friendly class, then brunch for anyone who fancies it.","-1deg"],
-["7","Feb","Galentine's supper club","Saturday · 7.30pm","Braunton","£35","Three courses, pink fizz and the best kind of company.","1.5deg"]];
-document.getElementById('evlist').innerHTML=ev.map(([d,m,t,when,where,price,desc,r])=>`<article class="ev"><div class="date" style="--r:${r}"><b>${d}</b><span>${m}</span></div><div><h3>${esc(t)}</h3><p>${esc(desc)}</p><div class="meta"><span>${when}</span><span>${where}</span><span>${price}</span></div></div><a class="btn" href="#join">I'm in ♥</a></article>`).join('');
+// events (from CLIQ)
+const ev=[["10","Jan","The Reformer Social","Sunday · 10am–12pm","The Gym, Braunton","From £20","Reformer Pilates with She's in Devon. A feel-good class with the girls, then time to chat.","-2deg","https://www.thecliq.app/event/the-reformer-social"],
+["17","Jan","The Sunday Reset\u00a0– Spa, Wellness & Connection","Sunday · 10am–12pm","Elite Recovery & Wellness Spa, Barnstaple","£20","Your Sunday plans just got a little better. A slow, pampering morning of spa time and good company.","1.5deg","https://www.thecliq.app/event/the-sunday-reset-or-spa-wellness-and-connection"],
+["23","Jan","The Charm Club\u00a0– Sip, Create & Connect","Saturday · 10am–12pm","Verdant, Braunton","From £15","A morning of charm making, cute drinks, creativity and new friendships.","-1deg","https://www.thecliq.app/event/the-charm-club-or-sip-create-and-connect"]];
+document.getElementById('evlist').innerHTML=ev.map(([d,m,t,when,where,price,desc,r,url])=>`<article class="ev"><div class="date" style="--r:${r}"><b>${d}</b><span>${m}</span></div><div><h3>${esc(t)}</h3><p>${esc(desc)}</p><div class="meta"><span>${when}</span><span>${esc(where)}</span><span>${price}</span></div></div><a class="btn" href="${url}" target="_blank" rel="noopener" aria-label="Book ${esc(t)}">Book ♥</a></article>`).join('');
 // polaroids
 const po=[["ph-picnic","picnic days","-5deg","tape1","-4deg"],["ph-lunch","long lunches","3deg","tape3","5deg"],["ph-sparkle","nights out","-2deg","tape5","-6deg"],["ph-workout","post-class glow","4deg","tape2","3deg"],["ph-coffeecake","coffee dates","-3deg","tape1","6deg"]];
 document.getElementById('polas').innerHTML=po.map(([i,c,r,t,tr])=>`<figure class="pola" style="--r:${r};--t:${tr};margin:0"><span class="tape" style="background-image:url(img/${t}.png)"></span><img src="img/${i}.webp" alt="${c}"><span>${c}</span></figure>`).join('');
