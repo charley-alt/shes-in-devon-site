@@ -126,7 +126,6 @@ section,header,footer{isolation:isolate}
 <li><a href="#join">Join us</a></li>
 <li><a href="#contact">Say hello</a></li>
 <li class="m-only"><a href="#join">Join the girlies ♥</a></li>
-<li class="m-only bowli" aria-hidden="true"><img class="mbow" src="img/ic/bow-red.webp" alt=""></li>
 </ul>
 <a class="btn" href="#join">Join the girlies<span class="bt" aria-hidden="true">♥</span></a>
 <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="links"><svg class="burg" viewBox="0 0 26 20" aria-hidden="true"><path class="l1" d="M2 4 q3-2.2 6 0 t6 0 t6 0"/><path class="l2" d="M2 10 q3-2.2 6 0 t6 0"/><path class="l3" d="M2 16 q3-2.2 6 0 t6 0 t6 0 "/><path class="hrt" d="M20.5 12.6c-1.6-1.3-3-2.4-3-3.8 0-1 .8-1.7 1.7-1.7.6 0 1 .3 1.3.7.3-.4.7-.7 1.3-.7.9 0 1.7.7 1.7 1.7 0 1.4-1.4 2.5-3 3.8z"/><path class="x" d="M7 4 L19 16 M19 4 L7 16"/></svg><span>menu</span></button>
@@ -176,7 +175,7 @@ section,header,footer{isolation:isolate}
 <a class="btn ghost" href="#whats-on">See what's on</a>
 </div>
 </div>
-<div class="stage"><img class="collage" src="img/hero-collage.webp" width="1008" height="1042" alt="Friends laughing on the beach, a group selfie at night and two friends walking arm in arm, scrapbooked with bows and tape" fetchpriority="high">
+<div class="stage"><img class="collage" src="img/hero-collage.webp" width="1008" height="1042" alt="Friends laughing on the beach, a group selfie at night and two friends walking arm in arm, scrapbooked with tape" fetchpriority="high">
 </div>
 </div>
 </header>
@@ -212,7 +211,7 @@ section,header,footer{isolation:isolate}
 <p>Come on your own or bring a friend. Whether you've just moved here, moved back, or simply fancy some new faces, there's always a seat saved for you.</p>
 <div class="route" aria-label="From London to Devon"><span>London</span><svg viewBox="0 0 200 30" preserveAspectRatio="none" aria-hidden="true"><path d="M2 20C40 2 70 28 110 12s60-8 86 4" fill="none" stroke="#821D21" stroke-width="2.5" stroke-dasharray="2 8" stroke-linecap="round"/></svg><span>Devon ♥</span></div>
 </div>
-<div class="letter"><img class="ico lbow" src="img/ic/bow-ribbon.webp" alt="" aria-hidden="true">
+<div class="letter">
 <p>After creating women's communities in London, I wanted to bring that same sense of connection home to Devon. A place to laugh, move, make things and make memories, with people who become proper friends.</p>
 <p class="sig">Sophie x</p>
 </div>
@@ -364,7 +363,7 @@ form.sent .fields{display:none}form.sent .thanks{display:block}
 <p>Email <a href="mailto:shesindevon@gmail.com">shesindevon@gmail.com</a></p>
 <div class="socials"><a class="btn ghost" href="https://www.instagram.com/shesindevon/" target="_blank" rel="noopener">Instagram</a><a class="btn ghost" href="https://chat.whatsapp.com/KubI3UWiydWBKq3fBs5d80" target="_blank" rel="noopener">WhatsApp group</a></div>
 </div>
-<div class="cutwrap side" style="position:relative"><img class="hug" src="img/contact-hug.webp" alt="Two friends hugging happily on a city street" loading="lazy" width="640" height="831"><img class="ico" src="img/ic/scallop2.webp" alt="" aria-hidden="true" style="width:54px;left:-18px;bottom:-16px;transform:rotate(-14deg)"></div>
+<div class="cutwrap side" style="position:relative"><img class="hug" src="img/contact-hug.webp" alt="Two friends hugging happily with takeaway coffees" loading="lazy" width="640" height="769"></div>
 </div>
 </section>
 
@@ -397,7 +396,7 @@ document.getElementById('tick').innerHTML=[...tl,...tl,...tl,...tl].map(t=>`<spa
 const ev=[["10","Jan","The Reformer Social","Sunday · 10am–12pm","The Gym, Braunton","From £20","Reformer Pilates with She's in Devon. A feel-good class with the girls, then time to chat.","-2deg","https://www.thecliq.app/event/the-reformer-social"],
 ["17","Jan","The Sunday Reset\u00a0– Spa, Wellness & Connection","Sunday · 10am–12pm","Elite Recovery & Wellness Spa, Barnstaple","£20","Your Sunday plans just got a little better. A slow, pampering morning of spa time and good company.","1.5deg","https://www.thecliq.app/event/the-sunday-reset-or-spa-wellness-and-connection"],
 ["23","Jan","The Charm Club\u00a0– Sip, Create & Connect","Saturday · 10am–12pm","Verdant, Braunton","From £15","A morning of charm making, cute drinks, creativity and new friendships.","-1deg","https://www.thecliq.app/event/the-charm-club-or-sip-create-and-connect"]];
-document.getElementById('evlist').innerHTML=ev.map(([d,m,t,when,where,price,desc,r,url])=>`<article class="ev"><div class="date" style="--r:${r}"><b>${d}</b><span>${m}</span></div><div><h3>${esc(t)}</h3><p>${esc(desc)}</p><div class="meta"><span>${when}</span><span>${esc(where)}</span><span>${price}</span></div></div><a class="btn" href="${url}" target="_blank" rel="noopener" aria-label="Book ${esc(t)}">Book ♥</a></article>`).join('');
+document.getElementById('evlist').innerHTML=ev.map(([d,m,t,when,where,price,desc,r,url])=>`<article class="ev"><div class="date" style="--r:${r}"><b>${d}</b><span>${m}</span></div><div><h3>${esc(t)}</h3><p>${esc(desc)}</p><div class="meta"><span>${when}</span><span>${esc(where)}</span><span>${price}</span></div></div><a class="btn" href="${url}" target="_blank" rel="noopener" aria-label="Book ${esc(t)}">Book</a></article>`).join('');
 // polaroids
 const po=[["ph-picnic","picnic days","-5deg","tape1","-4deg"],["ph-lunch","long lunches","3deg","tape3","5deg"],["ph-sparkle","nights out","-2deg","tape5","-6deg"],["ph-workout","post-class glow","4deg","tape2","3deg"],["ph-coffeecake","coffee dates","-3deg","tape1","6deg"]];
 document.getElementById('polas').innerHTML=po.map(([i,c,r,t,tr])=>`<figure class="pola" style="--r:${r};--t:${tr};margin:0"><span class="tape" style="background-image:url(img/${t}.png)"></span><img src="img/${i}.webp" alt="${c}"><span>${c}</span></figure>`).join('');
